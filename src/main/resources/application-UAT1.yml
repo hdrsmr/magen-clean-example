@@ -1,0 +1,3 @@
+database:
+  magenms:
+    url: jdbc:oracle:thin:@olndbuat09o.dti.co.id:1525:QMAGENMS

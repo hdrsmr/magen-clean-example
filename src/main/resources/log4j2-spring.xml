@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- untuk konfigurasi log, nama file harus log4j2-spring.xml -->
+<Configuration>
+	<Properties>
+		<Property name="APP_NAME">${spring:info.application.name}</Property>
+		<Property name="APP_VERSION">${spring:info.application.version}</Property>
+		<Property name="PROFILE">${spring:spring.profiles.active}</Property>
+		<Property name="LOG_DIR">${spring:log.path}/${PROFILE}/${hostName}</Property>
+
+	</Properties>
+	<Appenders>
+		<RollingFile name="rollingFile"
+			fileName="${LOG_DIR}/${APP_NAME}.log"
+			filePattern="${LOG_DIR}/${APP_NAME}.%i.log" ignoreExceptions="false">
+			<EcsLayout serviceName="${APP_NAME}"
+				serviceVersion="${APP_VERSION}" serviceEnvironment="${PROFILE}"
+				serviceNodeName="${hostName}" includeMarkers="true"
+				includeOrigin="true" exceptionPattern="%ex{separator(\n)}">
+				<KeyValuePair key="class" value="%C{1.}" />
+			</EcsLayout>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} ${hostName} %-5p %c{1}:%L - %m%n" />
+			<Policies>
+				<SizeBasedTriggeringPolicy size="5MB" />
+			</Policies>
+			<DefaultRolloverStrategy fileIndex="10" />
+		</RollingFile>
+		<Console name="console" target="SYSTEM_OUT">
+			<EcsLayout serviceName="${APP_NAME}"
+				serviceVersion="${APP_VERSION}" serviceEnvironment="${PROFILE}"
+				serviceNodeName="${hostName}" includeMarkers="true"
+				includeOrigin="true" exceptionPattern="%ex{separator(\n)}">
+				<KeyValuePair key="class" value="%C{1.}" />
+			</EcsLayout>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} ${hostName} %-5p %c{1}:%L - %m%n" />
+		</Console>
+	</Appenders>
+	<Loggers>
+		<Root level="info">
+			<AppenderRef ref="console" level="info" />
+			<AppenderRef ref="rollingFile" level="info" />
+		</Root>
+	</Loggers>
+</Configuration>

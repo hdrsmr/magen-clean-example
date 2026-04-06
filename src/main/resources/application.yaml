@@ -1,0 +1,53 @@
+server:
+  port: 8787
+
+info:
+  application:
+    name: magen-clean-example
+    description:
+    contact:
+      name: GSIT CTS F SQI
+      email: gsitctsf_sqi@intra.bca
+    version: 1.1.0
+    profile: LOCAL
+log:
+  path: /winston/log
+database:
+  datasource:
+    package: magen.clean
+  magenms:
+    username: magenms
+    password: magenms
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      maximum-pool-size: 20
+spring:
+  profiles:
+    active: LOCAL
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        enable_lazy_load_no_trans: true
+        boot:
+          allow_jdbc_metadata_access: false
+        dialect: org.hibernate.dialect.OracleDialect
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+        show_sql: false
+        format_sql: true
+        hbm2ddl:
+          auto: update
+
+  main:
+    allow-bean-definition-overriding: true
+  batch:
+    jdbc:
+      initialize-schema: always
+    job:
+      enabled: false      #job start saat aplikasi running set false jika ingin Via Web (Swagger)
+properties:

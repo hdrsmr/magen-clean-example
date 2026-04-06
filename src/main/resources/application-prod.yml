@@ -1,0 +1,3 @@
+database:
+  magenms:
+    url: jdbc:oracle:thin:@orapmagenms.intra.bca.co.id:1533:PMAGENMS
