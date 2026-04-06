@@ -23,13 +23,10 @@ public class JobController {
 
     @PostMapping("/cleansing-expired")
     public ResponseEntity<String> runJob(
-            @RequestParam(defaultValue = "manual") String param, @RequestParam(defaultValue = "2026-04-06") String expireddate) {
+            @RequestParam(defaultValue = "manual") String param) {
         try {
-
-            log.info("ExpiredDate: {}", expireddate);
             JobParameters jobParameters = new JobParametersBuilder()
                     .addString("param", param)
-                    .addString("expireddate", expireddate)
                     .addLong("time", System.currentTimeMillis()) // biar selalu unique
                     .toJobParameters();
 

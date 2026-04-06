@@ -20,12 +20,11 @@ public class DataReaderTestDelete implements ItemReader<TestDelete> {
     private List<TestDelete> list;
 
     private TestDeleteService testDeleteService;
-    private String expireddate;
 
-    public DataReaderTestDelete(TestDeleteService testDeleteService, String expireddate) {
+
+    public DataReaderTestDelete(TestDeleteService testDeleteService) {
         super();
         this.testDeleteService = testDeleteService;
-        this.expireddate = expireddate;
         initialize();
     }
 
@@ -54,11 +53,6 @@ public class DataReaderTestDelete implements ItemReader<TestDelete> {
     @Transactional
     protected List<TestDelete> readData() {
         List<TestDelete> testDeleteList = new ArrayList<>();
-
-
-        LocalDate dateExpired = LocalDate.parse(expireddate);
-        log.info("ExpiredDate after Parsing: {} ",expireddate);
-
         try {
             testDeleteList = testDeleteService.getExpiredData();
             log.info("Hasil Data nya testDelete==> {} ",testDeleteList.size());

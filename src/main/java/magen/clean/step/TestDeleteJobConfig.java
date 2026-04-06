@@ -89,7 +89,7 @@ public class TestDeleteJobConfig {
         transactionAttribute.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
         return new StepBuilder(STEP_NAME, jobRepository)
                 .<TestDelete, TestDelete>chunk(chunk, entityTransactionMagenMs)
-                .reader(TestDeleteReader(null)) //ambil data nya
+                .reader(TestDeleteReader()) //ambil data nya
                 .writer(TestDeleteWriter()) // delete
                 .transactionManager(entityTransactionMagenMs)
                 .transactionAttribute(transactionAttribute)
@@ -99,8 +99,8 @@ public class TestDeleteJobConfig {
 
     @Bean
     @StepScope
-    public ItemReader<TestDelete> TestDeleteReader( @Value("#{jobParameters['expireddate']}") String expireddate) {
-        return new DataReaderTestDelete(testDeleteService,expireddate);
+    public ItemReader<TestDelete> TestDeleteReader() {
+        return new DataReaderTestDelete(testDeleteService);
     }
 
     @Bean
